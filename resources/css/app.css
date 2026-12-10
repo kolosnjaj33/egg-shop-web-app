@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes hero-settle {
+    from {
+        transform: scale(1.14);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-photo {
+    transform-origin: center 40%;
+    animation: hero-settle 1.8s ease-out both;
+}
+
+.hero-line {
+    animation: hero-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-line-1 { animation-delay: 0.25s; }
+.hero-line-2 { animation-delay: 0.45s; }
+.hero-line-3 { animation-delay: 0.6s; }
+.hero-line-4 { animation-delay: 0.75s; }
+
+.reveal-ready .reveal-card:not(.is-in) > * {
+    opacity: 0;
+    transform: translateY(1.15rem);
+}
+
+.reveal-card.is-in > * {
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.reveal-card.is-in > *:nth-child(1) { animation-delay: calc(var(--reveal, 0s) + 0.04s); }
+.reveal-card.is-in > *:nth-child(2) { animation-delay: calc(var(--reveal, 0s) + 0.14s); }
+.reveal-card.is-in > *:nth-child(3) { animation-delay: calc(var(--reveal, 0s) + 0.24s); }
+.reveal-card.is-in > *:nth-child(4) { animation-delay: calc(var(--reveal, 0s) + 0.34s); }
+.reveal-card.is-in > *:nth-child(5) { animation-delay: calc(var(--reveal, 0s) + 0.44s); }
+.reveal-card.is-in > *:nth-child(6) { animation-delay: calc(var(--reveal, 0s) + 0.54s); }
+
+.nav-link {
+    display: inline-block;
+    transform-origin: center bottom;
+    transition: transform 180ms ease, color 180ms ease;
+}
+
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    margin-top: 3px;
+    border-radius: 999px;
+    background: #e4b423;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms ease;
+}
+
+.nav-link:hover {
+    transform: scale(1.08);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-photo,
+    .hero-line,
+    .reveal-card.is-in > * {
+        animation: none;
+    }
+
+    .reveal-ready .reveal-card:not(.is-in) > * {
+        opacity: 1;
+        transform: none;
+    }
+
+    .nav-link,
+    .nav-link::after {
+        transition: none;
+    }
+}
+
+@layer components {
+    .btn-olive {
+        @apply inline-flex items-center justify-center rounded-full bg-olive px-5 py-3 text-sm font-semibold text-white transition hover:bg-olive-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center rounded-full border border-soil/20 bg-white px-5 py-3 text-sm font-semibold text-soil transition hover:border-olive hover:text-olive focus:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+    }
+}
