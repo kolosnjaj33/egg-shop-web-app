@@ -5,7 +5,7 @@ namespace App\Catalog;
 class EggPackageCatalog
 {
     /**
-     * One-off egg boxes sold with free delivery inside Novi Sad.
+     * One-off egg boxes. Delivery is free in Novi Sad and the surrounding area.
      *
      * @return list<array{id: string, name: string, summary: string, eggs: int, price: int}>
      */
@@ -14,22 +14,22 @@ class EggPackageCatalog
         return [
             [
                 'id' => 'dawn-basket',
-                'name' => 'Dawn Basket',
-                'summary' => 'A carton for quiet mornings.',
+                'name' => 'Standard package',
+                'summary' => 'Fresh eggs for every day.',
                 'eggs' => 30,
                 'price' => 950,
             ],
             [
                 'id' => 'family-nest',
-                'name' => 'Family Nest',
-                'summary' => 'Two cartons for a busy table.',
+                'name' => 'Family package',
+                'summary' => 'More farm quality for the whole family.',
                 'eggs' => 60,
                 'price' => 1800,
             ],
             [
                 'id' => 'farmhouse-larder',
-                'name' => 'Farmhouse Larder',
-                'summary' => 'Three cartons when the house is full.',
+                'name' => 'Maxi package',
+                'summary' => 'The best choice for big households and full fridges.',
                 'eggs' => 90,
                 'price' => 3400,
             ],

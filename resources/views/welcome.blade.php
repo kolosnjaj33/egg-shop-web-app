@@ -3,14 +3,14 @@
         <div class="reveal-card">
             <p class="text-sm font-semibold uppercase tracking-wide text-leaf">{{ __('Free-range eggs') }}</p>
             <h1 class="mt-3 font-display text-4xl font-semibold leading-tight text-soil sm:text-5xl lg:text-6xl">
-                {{ __('From our hens to your kitchen.') }}
+                {{ __('Free-range eggs from hens that live outdoors.') }}
             </h1>
             <p class="mt-5 max-w-xl text-base leading-7 text-soil-soft sm:text-lg">
-                {{ __('Hens on pasture, eggs collected on the farm, and a short trip to your door. Buy a box when you need it, or subscribe and skip the last-minute shop.') }}
+                {{ __('Our farm is in Gospođinci, where the hens range freely on pasture. Fresh eggs come straight from the farm to your door. Delivery is free in Novi Sad and the surrounding area. Order a box and enjoy the taste of the farm.') }}
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="{{ route('packages.index') }}" class="btn-olive">{{ __('See packages') }}</a>
-                <a href="#subscribe" class="btn-outline">{{ __('See subscriptions') }}</a>
+                <a href="{{ route('subscribe') }}" class="btn-outline">{{ __('See subscriptions') }}</a>
             </div>
         </div>
         <figure class="relative min-h-[22rem] overflow-hidden rounded-3xl shadow-sm ring-1 ring-soil/10 sm:min-h-[28rem]">
@@ -31,11 +31,11 @@
         </figure>
     </section>
 
-    <section id="eggs" class="border-y border-soil/10 bg-white">
+    <section class="border-y border-soil/10 bg-white">
         <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div class="reveal-card max-w-2xl">
             <h2 class="font-display text-3xl font-semibold sm:text-4xl">{{ __('Packages') }}</h2>
-            <p class="mt-3 leading-7 text-soil-soft">{{ __('Free delivery in Novi Sad only.') }}</p>
+            <p class="mt-3 leading-7 text-soil-soft">{{ __('Free delivery in Novi Sad and the surrounding area.') }}</p>
         </div>
         <div class="mt-8 grid gap-5 md:grid-cols-3">
             @foreach ($packages as $package)
@@ -51,87 +51,43 @@
         </div>
     </section>
 
-    <section id="subscribe" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <article class="rounded-3xl border border-olive/30 bg-cream p-6 sm:p-8 lg:flex lg:items-end lg:justify-between lg:gap-10">
-            <div class="reveal-card max-w-2xl">
-                <p class="text-sm font-semibold uppercase tracking-wide text-leaf">{{ __('Subscribe') }}</p>
-                <h2 class="mt-2 font-display text-3xl font-semibold">{{ __('Eggs on a rhythm.') }}</h2>
-                <p class="mt-4 leading-7 text-soil-soft">{{ __('The same box every week or every other week. Pause when you travel, cancel when you want. Subscription checkout comes in a later step.') }}</p>
-            </div>
-        </article>
-    </section>
-
-    <section id="farm" class="bg-cream-deep">
+    <section class="bg-olive-dark text-cream">
         <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-            <div class="reveal-card">
-                <h2 class="font-display text-3xl font-semibold sm:text-4xl">{{ __('Why these eggs.') }}</h2>
+            <div class="reveal-card flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-xl">
+                    <h2 class="font-display text-4xl font-semibold leading-tight sm:text-5xl">{{ __('Three steps to the doorstep.') }}</h2>
+                    <p class="mt-4 max-w-md text-sm leading-6 text-cream/80">{{ __('The box leaves the farm once we agree on the address and the day.') }}</p>
+                </div>
+                <a href="{{ route('packages.index') }}" class="inline-flex w-fit items-center gap-2 border-b border-yolk pb-1 text-sm font-semibold text-cream transition hover:text-yolk">
+                    {{ __('Order a box') }}
+                    <span aria-hidden="true">→</span>
+                </a>
             </div>
-            <div class="mt-8 grid gap-5 md:grid-cols-3">
-                <article class="reveal-card rounded-3xl bg-white p-6">
-                    <h3 class="font-display text-xl font-semibold">{{ __('Room to be hens') }}</h3>
-                    <p class="mt-3 leading-7 text-soil-soft">{{ __('They walk, scratch, and dust-bathe outside. Welfare is the reason the yolks look the way they do.') }}</p>
-                </article>
-                <article class="reveal-card rounded-3xl bg-white p-6" style="--reveal: 0.12s">
-                    <h3 class="font-display text-xl font-semibold">{{ __('Collected on the farm') }}</h3>
-                    <p class="mt-3 leading-7 text-soil-soft">{{ __('The box leaves from here, not from a warehouse that mixes flocks you will never meet.') }}</p>
-                </article>
-                <article class="reveal-card rounded-3xl bg-white p-6" style="--reveal: 0.24s">
-                    <h3 class="font-display text-xl font-semibold">{{ __('A person you can call') }}</h3>
-                    <p class="mt-3 leading-7 text-soil-soft">{{ __('If a carton arrives short or cracked, you talk to the farm, not a ticket queue.') }}</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div class="reveal-card">
-            <h2 class="font-display text-3xl font-semibold sm:text-4xl">{{ __('How an order works.') }}</h2>
-        </div>
-        <ol class="mt-8 grid gap-5 md:grid-cols-3">
-            <li class="reveal-card rounded-3xl border border-soil/10 bg-white p-6">
-                <p class="font-display text-3xl font-semibold text-yolk">01</p>
-                <h3 class="mt-3 font-display text-xl font-semibold">{{ __('Choose') }}</h3>
-                <p class="mt-2 leading-7 text-soil-soft">{{ __('A one-off box or a subscription rhythm. You see the size before you send anything.') }}</p>
-            </li>
-            <li class="reveal-card rounded-3xl border border-soil/10 bg-white p-6" style="--reveal: 0.12s">
-                <p class="font-display text-3xl font-semibold text-yolk">02</p>
-                <h3 class="mt-3 font-display text-xl font-semibold">{{ __('We confirm') }}</h3>
-                <p class="mt-2 leading-7 text-soil-soft">{{ __('Address, day, and price are agreed before the hens\' eggs leave the farm.') }}</p>
-            </li>
-            <li class="reveal-card rounded-3xl border border-soil/10 bg-white p-6" style="--reveal: 0.24s">
-                <p class="font-display text-3xl font-semibold text-yolk">03</p>
-                <h3 class="mt-3 font-display text-xl font-semibold">{{ __('Set the table') }}</h3>
-                <p class="mt-2 leading-7 text-soil-soft">{{ __('The box arrives on the day we promised. Next time, repeat the same choice.') }}</p>
-            </li>
-        </ol>
-    </section>
-
-    <section id="questions" class="border-t border-soil/10 bg-white">
-        <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20" x-data="{ open: null }">
-            <div class="reveal-card">
-                <h2 class="font-display text-3xl font-semibold sm:text-4xl">{{ __('Questions') }}</h2>
-            </div>
-            <div class="mt-8 divide-y divide-soil/10 border-y border-soil/10">
-                @foreach ([
-                    ['q' => __('Do I need an account?'), 'a' => __('Not for a first request. An account will later keep your address and subscription in one place.')],
-                    ['q' => __('Where do you deliver?'), 'a' => __('Delivery is free in Novi Sad only. Outside Novi Sad we confirm the address before the eggs leave the farm.')],
-                    ['q' => __('How does a subscription work?'), 'a' => __('You pick a box size and a rhythm. You can pause or stop. Checkout for subscriptions is the next part of the shop, not this page.')],
-                    ['q' => __('How do I pay?'), 'a' => __('Payment is not live yet. The first orders will be confirmed with the farm, then paid on delivery.')],
-                ] as $index => $item)
-                    <div class="reveal-card" style="--reveal: {{ $index * 0.08 }}s">
-                        <button
-                            type="button"
-                            class="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold"
-                            @click="open = open === {{ $index }} ? null : {{ $index }}"
-                            :aria-expanded="(open === {{ $index }}).toString()"
-                        >
-                            {{ $item['q'] }}
-                            <span class="text-olive" aria-hidden="true" x-text="open === {{ $index }} ? '−' : '+'"></span>
-                        </button>
-                        <p x-show="open === {{ $index }}" x-cloak class="pb-4 leading-7 text-soil-soft">{{ $item['a'] }}</p>
+            <ol class="mt-12 grid gap-8 border-t border-cream/20 pt-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-cream/20">
+                <li class="reveal-card md:px-8 md:first:pl-0">
+                    <div class="flex items-baseline gap-4">
+                        <p class="font-display text-3xl font-semibold text-yolk">01</p>
+                        <h3 class="font-display text-2xl font-semibold">{{ __('Your box') }}</h3>
                     </div>
-                @endforeach
-            </div>
+                    <p class="mt-3 text-sm leading-6 text-cream/80">{{ __('You choose a box for your household: a smaller one for every day, or a larger one when there are more of you. You see what is coming before you send the order.') }}</p>
+                </li>
+                <li class="reveal-card md:px-8" style="--reveal: 0.12s">
+                    <div class="flex items-baseline gap-4">
+                        <p class="font-display text-3xl font-semibold text-yolk">02</p>
+                        <h3 class="font-display text-2xl font-semibold">{{ __('Our call') }}</h3>
+                    </div>
+                    <p class="mt-3 text-sm leading-6 text-cream/80">{{ __('We call before the eggs leave. We arrange the address and the day while the eggs are still on the farm in Gospođinci.') }}</p>
+                </li>
+                <li class="reveal-card md:px-8 md:pr-0" style="--reveal: 0.24s">
+                    <div class="flex items-baseline gap-4">
+                        <p class="font-display text-3xl font-semibold text-yolk">03</p>
+                        <h3 class="font-display text-2xl font-semibold">{{ __('Your doorstep') }}</h3>
+                    </div>
+                    <p class="mt-3 text-sm leading-6 text-cream/80">{{ __('The box arrives at the place we agreed. Next time, you can ask for the same package again.') }}</p>
+                </li>
+            </ol>
         </div>
     </section>
+
+    <x-why-these-eggs />
 </x-storefront-layout>

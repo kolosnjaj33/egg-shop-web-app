@@ -17,15 +17,15 @@ The catalog is a static list in `App\Catalog\EggPackageCatalog`, not a database 
 
 | Package | Eggs | Price |
 | --- | --- | --- |
-| Dawn Basket | 30 | 950 RSD |
-| Family Nest | 60 | 1800 RSD |
-| Farmhouse Larder | 90 | 3400 RSD |
+| Standard package | 30 | 950 RSD |
+| Family package | 60 | 1800 RSD |
+| Maxi package | 90 | 3400 RSD |
 
 The cart lives in the Laravel session (`App\Cart\SessionCart`). Changing a quantity updates the line and the total in the browser, then saves the new quantity with the cart form.
 
 Placing an order asks for a name, phone, address, and an optional note. Payment is one of two choices: cash on delivery, or a confirmation call before the eggs leave the farm. There is no card form. The order is stored with a random public reference, the cart is cleared, and the confirmation page is shown at `/orders/{reference}`.
 
-Copy on the site says delivery is free in Novi Sad only. There is no delivery-zone engine, subscription checkout, or admin panel yet. The welcome page describes subscriptions as a later step.
+Copy on the site says delivery is free in Novi Sad and the surrounding area. The farm is in Gospođinci. There is no delivery-zone engine, subscription checkout, or admin panel yet. The welcome page describes subscriptions as a later step.
 
 ## Language
 

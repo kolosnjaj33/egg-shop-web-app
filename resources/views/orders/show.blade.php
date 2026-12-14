@@ -8,7 +8,7 @@
             @else
                 {{ __('We will call you to confirm this order.') }}
             @endif
-            {{ __('Free delivery in Novi Sad only.') }}
+            {{ __('Free delivery in Novi Sad and the surrounding area.') }}
         </p>
 
         <div class="mt-8 rounded-3xl border border-soil/10 bg-white p-6">

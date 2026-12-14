@@ -15,6 +15,9 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
+Route::view('/subscribe', 'subscribe')->name('subscribe');
+Route::view('/farm', 'farm')->name('farm');
+Route::view('/questions', 'questions')->name('questions');
 Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
 Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
 Route::patch('/cart/{package}', [CartController::class, 'update'])->name('cart.update');

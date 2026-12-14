@@ -1,7 +1,7 @@
 <x-storefront-layout :title="__('Cart')">
     <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
         <h1 class="font-display text-4xl font-semibold text-soil sm:text-5xl">{{ __('Cart') }}</h1>
-        <p class="mt-4 leading-7 text-soil-soft">{{ __('Free delivery in Novi Sad only.') }} {{ __('Outside Novi Sad we confirm delivery before the eggs leave the farm.') }}</p>
+        <p class="mt-4 leading-7 text-soil-soft">{{ __('Free delivery in Novi Sad and the surrounding area.') }} {{ __('Outside that area we confirm delivery before the eggs leave the farm.') }}</p>
 
         @if ($lines === [])
             <div class="mt-10 rounded-3xl border border-soil/10 bg-white p-8">
@@ -56,7 +56,7 @@
             <form method="POST" action="{{ route('orders.store') }}" class="mt-10 rounded-3xl border border-soil/10 bg-white p-6 sm:p-8">
                 @csrf
                 <h2 class="font-display text-3xl font-semibold">{{ __('Place the order') }}</h2>
-                <p class="mt-3 leading-7 text-soil-soft">{{ __('No card payment.') }} {{ __('Free delivery in Novi Sad only.') }}</p>
+                <p class="mt-3 leading-7 text-soil-soft">{{ __('No card payment.') }} {{ __('Free delivery in Novi Sad and the surrounding area.') }}</p>
 
                 <div class="mt-6 space-y-5">
                     <div>

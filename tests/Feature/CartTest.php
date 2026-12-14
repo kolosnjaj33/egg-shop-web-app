@@ -10,13 +10,13 @@ class CartTest extends TestCase
     {
         $this->get(route('packages.index'))
             ->assertOk()
-            ->assertSee('Dawn Basket')
-            ->assertSee('Family Nest')
-            ->assertSee('Farmhouse Larder')
+            ->assertSee('Standard package')
+            ->assertSee('Family package')
+            ->assertSee('Maxi package')
             ->assertSee('950 RSD')
             ->assertSee('1.800 RSD')
             ->assertSee('3.400 RSD')
-            ->assertSee('Free delivery in Novi Sad only.');
+            ->assertSee('Free delivery in Novi Sad and the surrounding area.');
     }
 
     public function test_choosing_a_package_opens_the_cart(): void
@@ -26,9 +26,9 @@ class CartTest extends TestCase
 
         $this->get(route('cart.show'))
             ->assertOk()
-            ->assertSee('Family Nest')
+            ->assertSee('Family package')
             ->assertSee('1.800 RSD')
-            ->assertSee('Free delivery in Novi Sad only.');
+            ->assertSee('Free delivery in Novi Sad and the surrounding area.');
     }
 
     public function test_an_unknown_package_is_rejected(): void

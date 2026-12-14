@@ -33,9 +33,9 @@
 
                     <nav class="hidden items-center gap-7 text-sm font-medium lg:flex" aria-label="{{ __('Primary') }}">
                         <a href="{{ route('packages.index') }}" @class(['nav-link hover:text-olive', 'text-olive' => request()->routeIs('packages.index')])>{{ __('Packages') }}</a>
-                        <a href="{{ route('home') }}#subscribe" class="nav-link hover:text-olive">{{ __('Subscription') }}</a>
-                        <a href="{{ route('home') }}#farm" class="nav-link hover:text-olive">{{ __('The farm') }}</a>
-                        <a href="{{ route('home') }}#questions" class="nav-link hover:text-olive">{{ __('Questions') }}</a>
+                        <a href="{{ route('subscribe') }}" @class(['nav-link hover:text-olive', 'text-olive' => request()->routeIs('subscribe')])>{{ __('Subscription') }}</a>
+                        <a href="{{ route('farm') }}" @class(['nav-link hover:text-olive', 'text-olive' => request()->routeIs('farm')])>{{ __('The farm') }}</a>
+                        <a href="{{ route('questions') }}" @class(['nav-link hover:text-olive', 'text-olive' => request()->routeIs('questions')])>{{ __('Questions') }}</a>
                     </nav>
 
                     <div class="hidden items-center gap-4 lg:flex">
@@ -75,9 +75,9 @@
                 <div id="mobile-menu" x-show="open" x-cloak class="border-t border-soil/10 bg-cream lg:hidden">
                     <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 text-base font-medium sm:px-6" aria-label="{{ __('Mobile') }}">
                         <a href="{{ route('packages.index') }}" class="rounded-lg px-3 py-3 hover:bg-cream-deep" @click="open = false">{{ __('Packages') }}</a>
-                        <a href="{{ route('home') }}#subscribe" class="rounded-lg px-3 py-3 hover:bg-cream-deep" @click="open = false">{{ __('Subscription') }}</a>
-                        <a href="{{ route('home') }}#farm" class="rounded-lg px-3 py-3 hover:bg-cream-deep" @click="open = false">{{ __('The farm') }}</a>
-                        <a href="{{ route('home') }}#questions" class="rounded-lg px-3 py-3 hover:bg-cream-deep" @click="open = false">{{ __('Questions') }}</a>
+                        <a href="{{ route('subscribe') }}" class="rounded-lg px-3 py-3 hover:bg-cream-deep" @click="open = false">{{ __('Subscription') }}</a>
+                        <a href="{{ route('farm') }}" class="rounded-lg px-3 py-3 hover:bg-cream-deep" @click="open = false">{{ __('The farm') }}</a>
+                        <a href="{{ route('questions') }}" class="rounded-lg px-3 py-3 hover:bg-cream-deep" @click="open = false">{{ __('Questions') }}</a>
                         <div class="mt-2 flex flex-col gap-2 border-t border-soil/10 pt-3">
                             @auth
                                 <a href="{{ route('dashboard') }}" class="btn-olive">{{ __('Account') }}</a>
@@ -108,9 +108,9 @@
                         <ul class="mt-3 space-y-2 text-sm">
                             <li><a href="{{ route('packages.index') }}" class="hover:text-yolk">{{ __('Packages') }}</a></li>
                             <li><a href="{{ route('cart.show') }}" class="hover:text-yolk">{{ __('Cart') }}</a></li>
-                            <li><a href="{{ route('home') }}#subscribe" class="hover:text-yolk">{{ __('Subscription') }}</a></li>
-                            <li><a href="{{ route('home') }}#farm" class="hover:text-yolk">{{ __('The farm') }}</a></li>
-                            <li><a href="{{ route('home') }}#questions" class="hover:text-yolk">{{ __('Questions') }}</a></li>
+                            <li><a href="{{ route('subscribe') }}" class="hover:text-yolk">{{ __('Subscription') }}</a></li>
+                            <li><a href="{{ route('farm') }}" class="hover:text-yolk">{{ __('The farm') }}</a></li>
+                            <li><a href="{{ route('questions') }}" class="hover:text-yolk">{{ __('Questions') }}</a></li>
                         </ul>
                     </div>
                     <div>

@@ -25,7 +25,7 @@ class LocaleTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('From our hens to your kitchen.', false);
+            ->assertSee('Free-range eggs from hens that live outdoors.', false);
     }
 
     public function test_an_unknown_language_is_rejected(): void
