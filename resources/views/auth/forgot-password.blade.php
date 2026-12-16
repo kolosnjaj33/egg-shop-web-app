@@ -1,5 +1,6 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
+<x-guest-layout :title="__('Forgot your password?')">
+    <h1 class="font-display text-3xl font-semibold text-soil">{{ __('Forgot your password?') }}</h1>
+    <div class="mt-2 text-sm leading-6 text-soil-soft">
         {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
     </div>
 

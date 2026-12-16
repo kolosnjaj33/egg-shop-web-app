@@ -28,7 +28,10 @@ class ProfileTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
-                'name' => 'Test User',
+                'first_name' => 'Test',
+                'last_name' => 'User',
+                'phone' => '0612345678',
+                'delivery_address' => 'Zmaj Jovina 1',
                 'email' => 'test@example.com',
             ]);
 
@@ -50,7 +53,10 @@ class ProfileTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
-                'name' => 'Test User',
+                'first_name' => $user->first_name,
+                'last_name' => $user->last_name,
+                'phone' => $user->phone,
+                'delivery_address' => $user->delivery_address,
                 'email' => $user->email,
             ]);
 

@@ -1,5 +1,6 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
+<x-guest-layout :title="__('Confirm Password')">
+    <h1 class="font-display text-3xl font-semibold text-soil">{{ __('Confirm Password') }}</h1>
+    <div class="mt-2 text-sm leading-6 text-soil-soft">
         {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
     </div>
 

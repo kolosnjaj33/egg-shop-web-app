@@ -60,6 +60,8 @@ class EggPackageCatalog
 
     public static function money(int $amount): string
     {
-        return number_format($amount, 0, ',', '.').' '.__('RSD');
+        $locale = app()->getLocale() === 'en' ? 'en' : 'sr';
+
+        return number_format($amount, 0, ',', '.').' '.trans('RSD', [], $locale);
     }
 }

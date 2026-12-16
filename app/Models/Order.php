@@ -21,6 +21,19 @@ class Order extends Model
     /**
      * @return array<string, string>
      */
+    public static function statusLabels(): array
+    {
+        return [
+            'received' => 'Received',
+            'agreed' => 'Agreed',
+            'on_the_way' => 'On the way',
+            'delivered' => 'Delivered',
+            'cancelled' => 'Cancelled',
+        ];
+    }
+    /**
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [
